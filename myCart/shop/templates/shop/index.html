@@ -1,0 +1,162 @@
+{% extends 'shop/base.html' %}
+
+{% block css %}
+<style>
+  /* Grid cards: 4 per slide */
+  .col-xs-3,
+  .col-sm-3,
+  .col-md-3 {
+    display: inline-block;
+    vertical-align: top;
+  }
+
+  .col-md-3 {
+    margin-left: -4px; /* inline-block spacing fix */
+  }
+
+  .col-md-3 img {
+    width: 227px;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .col-md-3 img:hover {
+    transform: scale(1.05);
+  }
+
+  .carousel-indicators {
+    bottom: -30px;
+  }
+
+  .carousel-indicators li {
+    background-color: #007bff;
+  }
+
+  .carousel-indicators .active {
+    background-color: #0056b3;
+  }
+
+  .carousel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    background-color: #007bff;
+    border-radius: 50%;
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    z-index: 5;
+  }
+
+  .card {
+    width: 18rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto 16px;
+    transition: box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+
+  .card-body {
+    flex-grow: 1;
+  }
+
+  .carousel-item {
+    min-height: 300px;
+  }
+
+  .price-tag {
+    font-weight: bold;
+    color: #dc3545;
+  }
+
+  .badge-sale {
+    background-color: #28a745;
+    color: #fff;
+    font-size: 0.8rem;
+    margin-left: 8px;
+  }
+</style>
+{% endblock %}
+
+{% block body %}
+{% load static %}
+
+<div class="container my-4">
+  {% for product, range, nSlides in allProds %}
+  <h5 class="my-4 text-center text-primary fw-bold">
+    <i class="bi bi-lightning-fill"></i> Flash Sale On {{ product.0.category }} - Recommended Items
+  </h5>
+  <div class="row">
+    <div id="demo{{ forloop.counter }}" class="col carousel slide my-3" data-ride="carousel" data-interval="5000">
+      
+      <!-- Indicators -->
+      <ul class="carousel-indicators">
+        {% for i in nSlides|make_list %}
+        <li data-target="#demo{{ forloop.parentloop.counter }}" data-slide-to="{{ forloop.counter0 }}"
+          class="{% if forloop.first %}active{% endif %}"></li>
+        {% endfor %}
+      </ul>
+
+      <!-- Slides -->
+      <div class="carousel-inner no-padding">
+        {% for i in product %}
+        {% if forloop.counter0|divisibleby:4 %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+          <div class="row mx-0">
+        {% endif %}
+
+            <div class="col-xs-3 col-sm-3 col-md-3">
+              <div class="card">
+                <img src="/media/{{ i.image }}" class="card-img-top align-items-center" alt="{{ i.product_name }}">
+                <div class="card-body text-center">
+                  <h6 class="card-title fw-bold" id="namepr{{i.id}}">{{ i.product_name }}</h6>
+                  <p class="card-text text-muted">{{ i.desc|truncatewords:10 }}</p>
+                  <p class="price-tag">₹{{ i.price }} <span class="badge badge-sale">Sale</span></p>
+
+                  <span id="divpr{{ i.id }}" class="divpr">
+                    <button class="btn btn-outline-primary cart btn-sm" id="pr{{ i.id }}">
+                      <i class="bi bi-cart-plus"></i> Add to Cart
+                    </button>
+                  </span>
+                  <a href="/shop/productview/{{ i.id }}/" class="btn btn-success btn-sm">
+                    <i class="bi bi-eye"></i> Quick View
+                  </a>
+                </div>
+              </div>
+            </div>
+
+        {% if forloop.counter|divisibleby:4 or forloop.last %}
+          </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+
+      <!-- Controls -->
+      <a class="carousel-control-prev" href="#demo{{ forloop.counter }}" role="button" data-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="sr-only">Previous</span>
+      </a>
+      <a class="carousel-control-next" href="#demo{{ forloop.counter }}" role="button" data-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="sr-only">Next</span>
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

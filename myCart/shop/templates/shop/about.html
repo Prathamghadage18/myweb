@@ -1,0 +1,86 @@
+{% extends 'shop/base.html' %}
+{% block title %}About - My Awsome Cart{% endblock %}
+{% block body %}
+<div class="container my-5">
+  <!-- Hero Section -->
+  <div class="text-center mb-5">
+    <h1 class="fw-bold display-4 text-gradient">✨ Welcome to My Awsome Cart ✨</h1>
+    <p class="lead text-muted">
+      Elevating your shopping experience with premium products, unbeatable deals, and world-class service.
+    </p>
+  </div>
+
+  <!-- Premium Highlights -->
+  <div class="row text-center">
+    <div class="col-md-3 mb-4">
+      <i class="fas fa-crown fa-3x text-warning mb-3"></i>
+      <h5 class="fw-bold">Exclusive Products</h5>
+      <p>Handpicked collections that bring style, quality, and uniqueness to your cart.</p>
+    </div>
+    <div class="col-md-3 mb-4">
+      <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+      <h5 class="fw-bold">Trusted Quality</h5>
+      <p>Every item is verified to meet the highest standards of durability and excellence.</p>
+    </div>
+    <div class="col-md-3 mb-4">
+      <i class="fas fa-truck-fast fa-3x text-info mb-3"></i>
+      <h5 class="fw-bold">Lightning Delivery</h5>
+      <p>Fast, reliable shipping so you enjoy your purchases without delay.</p>
+    </div>
+    <div class="col-md-3 mb-4">
+      <i class="fas fa-headset fa-3x text-primary mb-3"></i>
+      <h5 class="fw-bold">Premium Support</h5>
+      <p>Our dedicated team is here 24/7 to assist you with a smile.</p>
+    </div>
+  </div>
+
+  <!-- Call to Action -->
+  <div class="text-center mt-5">
+    <h3 class="fw-bold">🛒 Ready to Upgrade Your Lifestyle?</h3>
+    <p class="text-muted">Discover exclusive deals and premium products tailored just for you.</p>
+    <!-- Corrected redirect using Django URL -->
+    <a href="" class="btn btn-lg btn-gradient shadow-lg px-5">
+      Explore Our Collection
+    </a>
+  </div>
+
+  <!-- Contact Section -->
+  <div class="mt-5">
+    <h2 class="text-center fw-bold mb-4">📞 Get in Touch</h2>
+    <div class="row text-center">
+      <div class="col-md-4 mb-4">
+        <i class="fas fa-phone fa-2x text-success mb-2"></i>
+        <h6 class="fw-bold">Call Us</h6>
+        <p>+91 98765 43210</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <i class="fas fa-envelope fa-2x text-info mb-2"></i>
+        <h6 class="fw-bold">Email</h6>
+        <p>support@myawsomecart.com</p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <i class="fas fa-map-marker-alt fa-2x text-danger mb-2"></i>
+        <h6 class="fw-bold">Visit Us</h6>
+        <p>123 Shopping Street, Mumbai, India</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom Styles -->
+<style>
+  .text-gradient {
+    background: linear-gradient(90deg, #ff8c00, #ff2e63, #6a11cb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .btn-gradient {
+    background: linear-gradient(90deg, #ff8c00, #ff2e63, #6a11cb);
+    color: #fff;
+    border: none;
+  }
+  .btn-gradient:hover {
+    opacity: 0.9;
+  }
+</style>
+{% endblock %}

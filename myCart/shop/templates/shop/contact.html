@@ -1,0 +1,80 @@
+{% extends 'shop/base.html' %}
+{% block title %}Contact Us{% endblock %}
+
+{% block body %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0"><i class="bi bi-envelope-fill me-2"></i> Contact Us</h3>
+        </div>
+        <div class="card-body p-4">
+          
+          <!-- Messages -->
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                <i class="bi bi-info-circle-fill me-2"></i> {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <!-- Contact Form -->
+          <form method="POST" class="row g-3">
+            {% csrf_token %}
+            <!-- Name -->
+            <div class="col-md-6">
+              <label for="name" class="form-label"><i class="bi bi-person-fill"></i> Name</label>
+              <input type="text" id="name" name="name" class="form-control" placeholder="Your Name" required>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6">
+              <label for="email" class="form-label"><i class="bi bi-envelope-fill"></i> Email</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="Your Email" required>
+            </div>
+
+            <!-- Subject -->
+            <div class="col-12">
+              <label for="subject" class="form-label"><i class="bi bi-chat-left-text-fill"></i> Subject</label>
+              <input type="text" id="subject" name="subject" class="form-control" placeholder="Subject of your message" required>
+            </div>
+
+            <!-- Message -->
+            <div class="col-12">
+              <label for="message" class="form-label"><i class="bi bi-pencil-square"></i> Message</label>
+              <textarea id="message" name="message" class="form-control" rows="5" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="col-12 text-center">
+              <button type="submit" class="btn btn-primary px-5 my-2">
+                <i class="bi bi-send-fill"></i> Send Message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="card shadow-lg border-0 mt-4">
+        <div class="card-body text-center">
+          <h5 class="fw-bold mb-3"><i class="bi bi-telephone-fill"></i> Get in Touch</h5>
+          <p><i class="bi bi-phone"></i> +91 98765 43210</p>
+          <p><i class="bi bi-envelope"></i> support@myawsomecart.com</p>
+          <p><i class="bi bi-geo-alt-fill"></i> 123 Shopping Street, Mumbai, India</p>
+          
+          <!-- Social Links -->
+          <div class="mt-3">
+            <a href="#" class="btn btn-outline-primary btn-sm mx-1"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="btn btn-outline-danger btn-sm mx-1"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm mx-1"><i class="bi bi-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

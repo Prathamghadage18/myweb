@@ -1,0 +1,24 @@
+{% extends 'shop/base.html' %}
+{% block title %}Search{% endblock %}
+{% block body %}
+<h1>Search Products</h1>
+<form class="d-flex mb-4">
+  <input class="form-control me-2" type="search" placeholder="Search for products...">
+  <button class="btn btn-outline-primary">Search</button>
+</form>
+<div class="row">
+  {% for product in results %}
+  <div class="col-md-3 mb-4">
+    <div class="card h-100">
+      <img src="{{ product.image }}" class="card-img-top" alt="{{ product.product_name }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ product.product_name }}</h5>
+        <p class="fw-bold">₹{{ product.price }}</p>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">No products found.</p>
+  {% endfor %}
+</div>
+{% endblock %}
